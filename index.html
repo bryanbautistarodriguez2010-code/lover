@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Will You Be My Valentine?</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial Rounded MT Bold', 'Arial', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #ffeff6;
+            background-image:
+                radial-gradient(#ffb6d9 2px, transparent 2px),
+                radial-gradient(#ffb6d9 1px, transparent 1px);
+            background-size: 40px 40px, 20px 20px;
+            background-position: 0 0, 10px 10px;
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            overflow-x: hidden;
+            position: relative;
+            touch-action: manipulation;
+        }
+
+        /* Mobile-specific body height fix */
+        @supports (-webkit-touch-callout: none) {
+            body {
+                min-height: -webkit-fill-available;
+            }
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            text-align: center;
+            padding: 25px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            box-shadow: 0 15px 30px rgba(255, 105, 180, 0.25);
+            border: 8px solid #ff66a3;
+            position: relative;
+            z-index: 2;
+            margin: 10px;
+        }
+
+        h1 {
+            color: #ff4d94;
+            font-size: clamp(2.2rem, 6vw, 3.5rem);
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 0 #ffe6f2;
+            letter-spacing: 0.5px;
+            line-height: 1.2;
+            padding: 0 10px;
+        }
+
+        .subtitle {
+            color: #ff66a3;
+            font-size: clamp(1.1rem, 3.5vw, 1.5rem);
+            margin-bottom: 25px;
+            font-style: italic;
+            padding: 0 10px;
+        }
+
+        .stitch-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            margin: 25px 0 35px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .stitch {
+            width: clamp(120px, 28vw, 200px);
+            height: auto;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .stitch-image {
+            width: 100%;
+            height: auto;
+            filter: drop-shadow(0 8px 15px rgba(0, 0, 0, 0.15));
+            transition: transform 0.3s ease;
+        }
+
+        .stitch-image:hover {
+            transform: scale(1.05);
+        }
+
+        .hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff4d94;
+            font-size: clamp(18px, 4vw, 28px);
+            animation: float 5s infinite ease-in-out;
+        }
+
+        .heart:nth-child(1) {
+            top: 5px;
+            left: 25px;
+            animation-delay: 0s;
+        }
+
+        .heart:nth-child(2) {
+            top: 35px;
+            left: 50px;
+            animation-delay: 1s;
+        }
+
+        .heart:nth-child(3) {
+            top: 10px;
+            left: 70px;
+            animation-delay: 2s;
+        }
+
+        .buttons-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 25px;
+            margin: 35px 0;
+            position: relative;
+            min-height: 220px;
+            width: 100%;
+            padding: 15px;
+        }
+
+        .btn {
+            padding: clamp(16px, 4vw, 22px) clamp(35px, 9vw, 60px);
+            font-size: clamp(1.5rem, 4.5vw, 2rem);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 10;
+            min-width: 220px;
+            max-width: 90%;
+            touch-action: manipulation;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        #yesBtn {
+            background: linear-gradient(145deg, #ff4d94, #ff0066);
+            color: white;
+            border: 5px solid #ffb3d9;
+            transform: scale(1);
+            order: 1;
+        }
+
+        #yesBtn:hover,
+        #yesBtn:active,
+        #yesBtn:focus {
+            transform: scale(1.15);
+            background: linear-gradient(145deg, #ff0066, #ff4d94);
+            box-shadow: 0 15px 25px rgba(255, 0, 102, 0.4);
+        }
+
+        #noBtn {
+            background: linear-gradient(145deg, #cccccc, #999999);
+            color: #666666;
+            border: 5px solid #dddddd;
+            position: absolute;
+            user-select: none;
+            touch-action: none;
+            order: 2;
+            transition: transform 0.3s ease, left 0.5s ease, top 0.5s ease;
+        }
+
+        #noBtn:hover,
+        #noBtn:active,
+        #noBtn:focus {
+            transform: scale(0.85);
+        }
+
+        .message {
+            margin-top: 25px;
+            font-size: clamp(1.4rem, 4vw, 1.9rem);
+            color: #ff3399;
+            min-height: 60px;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            font-weight: bold;
+            padding: 0 15px;
+            line-height: 1.4;
+        }
+
+        .message.show {
+            opacity: 1;
+        }
+
+        .valentine-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .valentine-heart {
+            position: absolute;
+            color: #ff66a3;
+            font-size: clamp(18px, 4vw, 26px);
+            opacity: 0;
+            animation: fall 10s linear infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-15px) rotate(10deg);
+            }
+        }
+
+        @keyframes fall {
+            0% {
+                top: -50px;
+                opacity: 1;
+                transform: rotate(0deg);
+            }
+
+            100% {
+                top: 100vh;
+                opacity: 0;
+                transform: rotate(360deg);
+            }
+        }
+
+        footer {
+            margin-top: 25px;
+            color: #ff66a3;
+            font-size: clamp(0.9rem, 3vw, 1.1rem);
+            text-align: center;
+            padding: 15px;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.85);
+            border-radius: 15px;
+            border: 4px solid #ffb3d9;
+            max-width: 900px;
+        }
+
+        .click-count {
+            margin-top: 20px;
+            color: #ff3399;
+            font-size: clamp(1.1rem, 3vw, 1.3rem);
+            padding: 0 15px;
+        }
+
+        /* Stitch speech bubbles */
+        .speech-bubble {
+            position: absolute;
+            background: white;
+            border-radius: 20px;
+            padding: 10px 15px;
+            border: 3px solid #0066cc;
+            font-size: clamp(0.8rem, 2vw, 1rem);
+            color: #0066cc;
+            font-weight: bold;
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 5;
+        }
+
+        .stitch:hover .speech-bubble {
+            opacity: 1;
+        }
+
+        /* Mobile-specific optimizations */
+        @media (max-width: 768px) {
+            .buttons-container {
+                min-height: 200px;
+            }
+
+            .btn {
+                min-width: 200px;
+            }
+
+            .stitch-container {
+                gap: 10px;
+            }
+
+            .stitch {
+                width: clamp(110px, 26vw, 180px);
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+                justify-content: flex-start;
+                padding-top: 20px;
+            }
+
+            .container {
+                padding: 20px 15px;
+                margin: 5px;
+                border-width: 6px;
+            }
+
+            .buttons-container {
+                min-height: 180px;
+            }
+
+            .btn {
+                min-width: 180px;
+                padding: 15px 30px;
+            }
+
+            .stitch {
+                width: 30vw;
+            }
+        }
+
+        /* Tablet and larger mobile in landscape */
+        @media (min-width: 481px) and (max-width: 1024px) and (orientation: landscape) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 20px;
+            }
+
+            .buttons-container {
+                flex-direction: row;
+                min-height: 150px;
+                gap: 40px;
+            }
+
+            #noBtn {
+                position: relative;
+                order: 2;
+            }
+
+            .stitch-container {
+                margin: 20px 0 30px;
+            }
+        }
+
+        /* Prevent text selection on buttons for mobile */
+        .btn {
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        /* Improve button touch targets for mobile */
+        @media (hover: none) and (pointer: coarse) {
+            .btn {
+                padding: 20px 45px;
+                min-height: 65px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            #yesBtn:active {
+                transform: scale(1.1);
+            }
+
+            #noBtn:active {
+                transform: scale(0.8);
+            }
+
+            .stitch-image:active {
+                transform: scale(1.05);
+            }
+        }
+
+        /* Orientation change handling */
+        @media (orientation: portrait) {
+            .stitch-container {
+                margin: 20px 0 25px;
+            }
+        }
+
+        /* Stitch color accents */
+        .stitch-accent {
+            color: #0066cc;
+        }
+
+        .ohana-text {
+            color: #0066cc;
+            font-weight: bold;
+            font-style: italic;
+            margin-top: 10px;
+            font-size: clamp(1rem, 3vw, 1.2rem);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="valentine-hearts" id="heartsContainer"></div>
+
+    <div class="container">
+        <h1>Will You Be My Valentine? <span class="stitch-accent">'Ohana</span></h1>
+        <p class="subtitle">From someone who loves you more than Stitch loves <i class="fas fa-heart"
+                style="color:#ff4d94"></i></p>
+
+        <div class="stitch-container">
+            <!-- Stitch 1 -->
+            <div class="stitch">
+                <img src="https://cdn-icons-png.flaticon.com/512/2108/2108779.png" alt="Stitch" class="stitch-image">
+                <div class="hearts">
+                    <div class="heart"><i class="fas fa-heart"></i></div>
+                    <div class="heart"><i class="fas fa-heart"></i></div>
+                    <div class="heart"><i class="fas fa-heart"></i></div>
+                </div>
+                <div class="speech-bubble"
+                    style="bottom: 100%; left: 50%; transform: translateX(-50%); margin-bottom: 10px;">
+                    Aloha! ❤️
+                </div>
+            </div>
+
+            <!-- Stitch 2 -->
+            <div class="stitch">
+                <img src="https://cdn-icons-png.flaticon.com/512/2108/2108779.png" alt="Stitch" class="stitch-image">
+                <div class="hearts">
+                    <div class="heart"><i class="fas fa-heart"></i></div>
+                    <div class="heart"><i class="fas fa-heart"></i></div>
+                    <div class="heart"><i class="fas fa-heart"></i></div>
+                </div>
+                <div class="speech-bubble"
+                    style="bottom: 100%; left: 50%; transform: translateX(-50%); margin-bottom: 10px;">
+                    I choose you!
+                </div>
+            </div>
+
+            <!-- Stitch 3 -->
+            <div class="stitch">
+                <img src="https://cdn-icons-png.flaticon.com/512/2108/2108779.png" alt="Stitch" class="stitch-image">
+                <div class="hearts">
+                    <div class="heart"><i class="fas fa-heart"></i></div>
+                    <div class="heart"><i class="fas fa-heart"></i></div>
+                    <div class="heart"><i class="fas fa-heart"></i></div>
+                </div>
+                <div class="speech-bubble"
+                    style="bottom: 100%; left: 50%; transform: translateX(-50%); margin-bottom: 10px;">
+                    Be mine! 💕
+                </div>
+            </div>
+        </div>
+
+        <p class="ohana-text">"Ohana means family. Family means nobody gets left behind... or forgotten!" 💙</p>
+
+        <div class="buttons-container">
+            <button id="yesBtn" class="btn">YES! <i class="fas fa-heart"></i> 'Ohana!</button>
+            <button id="noBtn" class="btn">NO <i class="far fa-frown"></i></button>
+        </div>
+
+        <div class="message" id="message"></div>
+        <div class="click-count" id="clickCount">"No" clicked: 0 times</div>
+    </div>
+
+    <footer>
+        Made with <i class="fas fa-heart" style="color:#ff4d94"></i> for Valentine's Day | Stitch Edition
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const yesBtn = document.getElementById('yesBtn');
+            const noBtn = document.getElementById('noBtn');
+            const message = document.getElementById('message');
+            const clickCountElement = document.getElementById('clickCount');
+            const heartsContainer = document.getElementById('heartsContainer');
+            const buttonsContainer = document.querySelector('.buttons-container');
+
+            let noClickCount = 0;
+            let isNoButtonMoving = false;
+            let isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+            let isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+
+            // Create floating hearts in the background
+            function createFloatingHearts() {
+                // Adjust number of hearts based on device
+                const heartCount = isMobile ? 20 : 30;
+
+                for (let i = 0; i < heartCount; i++) {
+                    const heart = document.createElement('div');
+                    heart.classList.add('valentine-heart');
+                    heart.innerHTML = '<i class="fas fa-heart"></i>';
+
+                    // Random position
+                    heart.style.left = Math.random() * 100 + 'vw';
+
+                    // Random size - smaller on mobile
+                    const size = isMobile ? (Math.random() * 15 + 8) : (Math.random() * 20 + 10);
+                    heart.style.fontSize = size + 'px';
+
+                    // Random color
+                    const colors = ['#ff4d94', '#ff66a3', '#ff99c2', '#ff3385', '#0066cc'];
+                    heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+
+                    // Random animation delay
+                    heart.style.animationDelay = Math.random() * 10 + 's';
+
+                    // Slower animation on mobile for better performance
+                    heart.style.animationDuration = (isMobile ? Math.random() * 8 + 6 : Math.random() * 5 + 3) + 's';
+
+                    heartsContainer.appendChild(heart);
+                }
+            }
+
+            // Move the "No" button to a random position
+            function moveNoButton() {
+                if (isNoButtonMoving) return;
+
+                isNoButtonMoving = true;
+
+                const containerRect = buttonsContainer.getBoundingClientRect();
+                const buttonRect = noBtn.getBoundingClientRect();
+
+                // Calculate max positions to keep button within container
+                // Add buffer to ensure button is fully visible
+                const buffer = 15;
+                const maxX = containerRect.width - buttonRect.width - buffer;
+                const maxY = containerRect.height - buttonRect.height - buffer;
+
+                // Generate random positions within container
+                const randomX = Math.random() * maxX;
+                const randomY = Math.random() * maxY;
+
+                // Apply the new position
+                noBtn.style.position = 'absolute';
+                noBtn.style.left = randomX + 'px';
+                noBtn.style.top = randomY + 'px';
+
+                // Make button smaller
+                const currentScale = parseFloat(getComputedStyle(noBtn).transform.split(',')[3]) || 1;
+                const newScale = Math.max(0.4, currentScale - 0.1);
+                noBtn.style.transform = `scale(${newScale})`;
+
+                // Change button text on mobile after several clicks
+                if (isMobile && noClickCount > 3) {
+                    noBtn.innerHTML = "STOP <i class='far fa-frown'></i>";
+                }
+
+                // Make Stitch images wiggle when button moves
+                const stitchImages = document.querySelectorAll('.stitch-image');
+                stitchImages.forEach(img => {
+                    img.style.transform = 'scale(1.05) rotate(5deg)';
+                    setTimeout(() => {
+                        img.style.transform = 'scale(1) rotate(0deg)';
+                    }, 300);
+                });
+
+                // Reset moving flag after animation
+                setTimeout(() => {
+                    isNoButtonMoving = false;
+                }, 300);
+            }
+
+            // Handle "Yes" button click
+            yesBtn.addEventListener('click', function () {
+                message.innerHTML = "Yay! You've made me so happy! 💕<br><span style='color:#0066cc; font-size:1.2em;'>Now we're 'Ohana forever! ❤️</span>";
+                message.classList.add('show');
+
+                // Create celebration hearts
+                const heartCount = isMobile ? 30 : 50;
+                for (let i = 0; i < heartCount; i++) {
+                    setTimeout(() => {
+                        createCelebrationHeart();
+                    }, i * 80);
+                }
+
+                // Change button to Stitch theme
+                yesBtn.innerHTML = "MAHALO! <i class='fas fa-heart'></i> 'OHANA!";
+                yesBtn.style.background = 'linear-gradient(145deg, #0066cc, #0099ff)';
+                yesBtn.style.borderColor = '#66ccff';
+                yesBtn.style.transform = 'scale(1.3)';
+
+                // Disable NO button
+                noBtn.disabled = true;
+                noBtn.style.opacity = '0.5';
+                noBtn.style.cursor = 'default';
+
+                // Make Stitch images celebrate
+                const stitchImages = document.querySelectorAll('.stitch-image');
+                stitchImages.forEach(img => {
+                    img.style.animation = 'bounce 0.5s ease 3';
+                });
+
+                // Add bounce animation
+                const style = document.createElement('style');
+                style.textContent = `
+                    @keyframes bounce {
+                        0%, 100% { transform: translateY(0); }
+                        50% { transform: translateY(-20px); }
+                    }
+                `;
+                document.head.appendChild(style);
+
+                // Special message for mobile
+                if (isMobile) {
+                    setTimeout(() => {
+                        message.innerHTML += "<br><small>💌 Swipe to see the hearts!</small>";
+                    }, 2000);
+                }
+            });
+
+            // Handle "No" button interactions - different for touch vs mouse
+            if (isTouchDevice) {
+                // For touch devices
+                noBtn.addEventListener('touchstart', function (e) {
+                    e.preventDefault();
+                    handleNoButtonInteraction();
+
+                    // Also move on touch for better mobile experience
+                    if (noClickCount > 2) {
+                        moveNoButton();
+                    }
+                });
+
+                // Also allow tap on mobile
+                noBtn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    handleNoButtonInteraction();
+                });
+            } else {
+                // For desktop with mouse
+                noBtn.addEventListener('mouseenter', moveNoButton);
+                noBtn.addEventListener('click', handleNoButtonInteraction);
+            }
+
+            // Handle the "No" button interaction logic
+            function handleNoButtonInteraction() {
+                noClickCount++;
+                clickCountElement.textContent = `"No" clicked: ${noClickCount} time${noClickCount !== 1 ? 's' : ''}`;
+
+                // Show messages based on click count - Stitch themed
+                const messages = isMobile ? [
+                    "Are you sure?",
+                    "Stitch is sad! 🥺",
+                    "Ohana means never saying no!",
+                    "Pretty please? 🥺",
+                    "You're breaking my heart!",
+                    "Just say yes! 💖",
+                    "This is getting awkward...",
+                    "I'm not giving up!",
+                    "Okay, last chance...",
+                    "Please say YES! 💕"
+                ] : [
+                    "Are you sure?",
+                    "Stitch is disappointed! 😢",
+                    "'Ohana means never saying no!",
+                    "Pretty please?",
+                    "You're breaking my heart! 💔",
+                    "I'll get smaller and smaller!",
+                    "Just say yes!",
+                    "This is getting awkward...",
+                    "I'm not giving up!",
+                    "Okay, last chance... say YES!"
+                ];
+
+                const msgIndex = Math.min(noClickCount - 1, messages.length - 1);
+                message.textContent = messages[msgIndex];
+                message.classList.add('show');
+
+                // Make "Yes" button bigger
+                const currentScale = parseFloat(getComputedStyle(yesBtn).transform.split(',')[3]) || 1;
+                const newScale = Math.min(1.8, currentScale + 0.1);
+                yesBtn.style.transform = `scale(${newScale})`;
+
+                // Add Stitch color to YES button as it grows
+                if (noClickCount > 3) {
+                    yesBtn.style.background = 'linear-gradient(145deg, #ff0066, #0066cc)';
+                }
+
+                // Move the button more aggressively after more clicks
+                if (noClickCount > 2) {
+                    moveNoButton();
+                }
+            }
+
+            // Create celebration hearts for "Yes" response
+            function createCelebrationHeart() {
+                const heart = document.createElement('div');
+                heart.classList.add('valentine-heart');
+                heart.innerHTML = '<i class="fas fa-heart"></i>';
+
+                // Random position
+                heart.style.left = Math.random() * 100 + 'vw';
+
+                // Random size
+                const size = isMobile ? (Math.random() * 20 + 12) : (Math.random() * 25 + 15);
+                heart.style.fontSize = size + 'px';
+
+                // Random color - include Stitch blue
+                const colors = ['#ff4d94', '#ff66a3', '#ff99c2', '#ff3385', '#ff0066', '#0066cc', '#0099ff'];
+                heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+
+                // Random animation delay
+                heart.style.animationDelay = '0s';
+                heart.style.animationDuration = (isMobile ? Math.random() * 4 + 2 : Math.random() * 5 + 3) + 's';
+
+                heartsContainer.appendChild(heart);
+
+                // Remove heart after animation completes
+                setTimeout(() => {
+                    if (heart.parentNode) {
+                        heart.remove();
+                    }
+                }, 10000);
+            }
+
+            // Handle orientation change for better mobile experience
+            window.addEventListener('orientationchange', function () {
+                // Reset button positions on orientation change
+                setTimeout(() => {
+                    noBtn.style.position = 'absolute';
+                    noBtn.style.left = '50%';
+                    noBtn.style.top = '50%';
+                    noBtn.style.transform = 'translate(-50%, -50%) scale(1)';
+                    isNoButtonMoving = false;
+                }, 300);
+            });
+
+            // Handle window resize
+            window.addEventListener('resize', function () {
+                // Reset button if it goes off screen
+                const containerRect = buttonsContainer.getBoundingClientRect();
+                const buttonRect = noBtn.getBoundingClientRect();
+
+                if (buttonRect.right > containerRect.right || buttonRect.bottom > containerRect.bottom) {
+                    noBtn.style.position = 'absolute';
+                    noBtn.style.left = '50%';
+                    noBtn.style.top = '50%';
+                    noBtn.style.transform = 'translate(-50%, -50%) scale(1)';
+                }
+            });
+
+            // Initialize the page
+            createFloatingHearts();
+
+            // Add some initial movement to the "No" button
+            setTimeout(() => {
+                noBtn.style.position = 'absolute';
+                noBtn.style.left = '60%';
+                noBtn.style.top = '40%';
+            }, 500);
+
+            // Add vibration on mobile for "No" button if supported
+            if (isMobile && navigator.vibrate) {
+                const originalMoveNoButton = moveNoButton;
+                moveNoButton = function () {
+                    navigator.vibrate(50);
+                    originalMoveNoButton();
+                };
+            }
+
+            // Add hover effect to Stitch images
+            const stitchElements = document.querySelectorAll('.stitch');
+            stitchElements.forEach(stitch => {
+                stitch.addEventListener('mouseenter', function () {
+                    const img = this.querySelector('.stitch-image');
+                    img.style.transform = 'scale(1.1)';
+                });
+
+                stitch.addEventListener('mouseleave', function () {
+                    const img = this.querySelector('.stitch-image');
+                    img.style.transform = 'scale(1)';
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
